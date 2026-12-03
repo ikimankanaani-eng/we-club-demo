@@ -25,13 +25,13 @@ h2{font-size:18px;margin:0 0 15px}h3{font-size:14px;margin:0 0 12px}.muted{color
 <body>
 <header><div class="brand"><div class="logo">WE</div><div><b>WE CLUB</b><small>STAFF CONSOLE</small></div></div><span class="badge">نسخه نمایشی داخلی</span></header>
 <main>
-<div class="tabs"><button class="active" id="cashTab" onclick="switchTab('cash')">صندوق</button><button id="manageTab" onclick="switchTab('manage')">مدیریت محصولات و تخفیف</button></div>
+<div class="tabs"><button class="active" id="cashTab" onclick="switchTab('cash')">صندوق</button><button id="joinTab" onclick="switchTab('join')">عضویت مشتری</button><button id="manageTab" onclick="switchTab('manage')">مدیریت محصولات و تخفیف</button></div>
 <section id="cashView">
 <div class="layout">
 <div>
 <div class="card"><div class="row"><h2>۱. شناسایی مشتری</h2><span class="pill">QR / کد عضویت</span></div>
-<div class="field"><label>کد عضویت یا شماره همراه (در نسخه نهایی اسکن QR)</label><input id="memberInput" placeholder="مثلاً WE-1024 یا 09xxxxxxxxx"></div>
-<button class="btn primary" onclick="findMember()">نمایش عضویت</button><div id="memberInfo" class="muted" style="margin-top:10px">هنوز مشتری انتخاب نشده است.</div></div>
+<div class="field"><label>کد عضویت یا شماره همراه</label><input id="memberInput" placeholder="کد QR یا شماره موبایل"></div>
+<button class="btn primary" onclick="findMember()">شناسایی مشتری</button> <button class="btn" style="background:#eee" onclick="startScanner()">اسکن QR با دوربین</button><div id="reader" style="width:100%;max-width:360px;margin-top:12px"></div><div id="memberInfo" class="muted" style="margin-top:10px">هنوز مشتری انتخاب نشده است.</div></div>
 <div class="card"><div class="row"><h2>۲. انتخاب محصولات</h2><span class="muted">برای افزودن، روی کالا بزنید</span></div><div id="productGrid" class="products"></div></div>
 </div>
 <div>
@@ -41,6 +41,17 @@ h2{font-size:18px;margin:0 0 15px}h3{font-size:14px;margin:0 0 12px}.muted{color
 <p class="muted">در نسخه عملیاتی، ثبت خرید و افزایش امتیاز فقط پس از تأیید سرور انجام می‌شود.</p></div>
 <div class="card"><h2>خلاصه مشتری</h2><div id="memberSummary" class="muted">انتخاب مشتری برای نمایش سطح و تخفیف.</div></div>
 </div>
+</section>
+<section id="joinView" class="hidden">
+<div class="layout">
+<div class="card"><h2>عضویت در WE CLUB</h2><p class="muted">فرم ثبت‌نام مشتری؛ پس از ثبت، کارت عضویت و QR اختصاصی نمایش داده می‌شود.</p>
+<div class="field"><label>نام و نام خانوادگی</label><input id="joinName" placeholder="نام شما"></div>
+<div class="field"><label>شماره موبایل</label><input id="joinPhone" inputmode="tel" maxlength="11" placeholder="09xxxxxxxxx"></div>
+<button class="btn primary full" onclick="registerMember()">ثبت‌نام و ساخت کارت عضویت</button>
+<div class="notice" style="margin-top:14px">این نسخه آزمایشی است؛ کد پیامکی ارسال نمی‌شود و شماره موبایل فقط برای آزمایش در همین مرورگر ذخیره می‌شود.</div></div>
+<div class="card"><h2>کارت عضویت مشتری</h2><div id="newMemberCard" class="muted">پس از ثبت‌نام، کارت و QR اختصاصی اینجا نمایش داده می‌شود.</div></div>
+</div>
+<div class="card"><h2>QR ورود به صفحه عضویت</h2><p class="muted">این QR را روی استند کافه قرار دهید تا مشتری فرم عضویت را باز کند.</p><div style="text-align:center"><img id="joinQr" alt="QR ثبت نام" style="width:190px;height:190px;background:white;padding:8px;border:1px solid var(--line);border-radius:12px"><div class="muted" id="joinUrl" style="direction:ltr;overflow-wrap:anywhere"></div></div></div>
 </section>
 <section id="manageView" class="hidden">
 <div class="layout">
@@ -55,6 +66,7 @@ h2{font-size:18px;margin:0 0 15px}h3{font-size:14px;margin:0 0 12px}.muted{color
 <div class="card"><h2>قواعد محاسبه</h2><div class="notice">در این پیش‌نمونه، تخفیف اختصاصی هر کالا از قیمت همان کالا کم می‌شود. تخفیف سطح عضویت به‌صورت خودکار روی کالاها جمع نمی‌شود تا تخفیف مضاعف ناخواسته ایجاد نشود. در نسخه نهایی مدیر تعیین می‌کند تخفیف سطح عضویت با تخفیف کالا قابل جمع باشد یا نه.</div></div>
 </section>
 </main><div class="toast" id="toast"></div>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
 const defaultProducts=[
 {id:1,name:'اسپرسو',category:'قهوه گرم',price:75000,discount:10},
@@ -71,17 +83,24 @@ let cart={},member=null;
 const money=n=>new Intl.NumberFormat('fa-IR').format(Math.round(n||0))+' تومان';
 function persist(){localStorage.setItem('weclub_products',JSON.stringify(products));}
 function toast(s){let e=document.getElementById('toast');e.textContent=s;e.style.display='block';setTimeout(()=>e.style.display='none',2600)}
-function switchTab(t){document.getElementById('cashView').classList.toggle('hidden',t!=='cash');document.getElementById('manageView').classList.toggle('hidden',t!=='manage');document.getElementById('cashTab').classList.toggle('active',t==='cash');document.getElementById('manageTab').classList.toggle('active',t==='manage');}
+function switchTab(t){['cash','join','manage'].forEach(x=>{document.getElementById(x+'View').classList.toggle('hidden',x!==t);document.getElementById(x+'Tab').classList.toggle('active',x===t)});if(t==='join')showJoinQr();}
 function renderProducts(){document.getElementById('productGrid').innerHTML=products.map(p=>`<button class="product" onclick="addToCart(${p.id})"><b>${p.name}</b><small>${p.category}</small><div style="margin-top:8px">${money(p.price)}</div><small>${p.discount?`تخفیف ${p.discount}٪`:'بدون تخفیف'}</small></button>`).join('');renderManage();}
 function addToCart(id){cart[id]=(cart[id]||0)+1;renderCart()}
 function changeQty(id,v){let q=Math.max(0,parseInt(v)||0);if(q===0)delete cart[id];else cart[id]=q;renderCart()}
 function calc(){let sub=0,off=0;for(let [id,q] of Object.entries(cart)){let p=products.find(x=>x.id==id);if(!p)continue;sub+=p.price*q;off+=p.price*q*p.discount/100;}return{sub,off,total:sub-off}}
 function renderCart(){let entries=Object.entries(cart);document.getElementById('cart').innerHTML=entries.length?entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return p?`<div class="cartline"><span>${p.name}<small class="muted"> · ${p.discount}% تخفیف</small></span><input type="number" min="0" value="${q}" onchange="changeQty(${id},this.value)"><b>${money(p.price*q*(1-p.discount/100))}</b><button class="remove" onclick="changeQty(${id},0)">×</button></div>`:''}).join(''):'<div class="muted">هنوز کالایی انتخاب نشده است.</div>';let c=calc();document.getElementById('subtotal').textContent=money(c.sub);document.getElementById('discount').textContent=money(c.off);document.getElementById('grand').textContent=money(c.total)}
-function findMember(){let v=document.getElementById('memberInput').value.trim();if(!v){toast('کد عضویت یا شماره همراه را وارد کنید.');return}member={code:v,name:'عضو آزمایشی WE',tier:'WE MEMBER',count:0};document.getElementById('memberInfo').innerHTML='<span class="pill">عضویت آزمایشی شناسایی شد</span> عضو نمونه — '+v;document.getElementById('memberSummary').innerHTML='عضو نمونه<br>سطح: WE MEMBER<br>تعداد خرید نمونه: ۰<br><small>در نسخه نهایی، اطلاعات از دیتابیس خوانده می‌شود.</small>';toast('مشتری آزمایشی انتخاب شد.')}
+function getMembers(){return JSON.parse(localStorage.getItem('weclub_members')||'[]')}
+function saveMembers(a){localStorage.setItem('weclub_members',JSON.stringify(a))}
+function findMember(){let v=document.getElementById('memberInput').value.trim();if(!v){toast('کد عضویت یا شماره موبایل را وارد کنید.');return}let code=v.replace('WECLUB:','');let found=getMembers().find(m=>m.code===code||m.phone===v);if(!found){member=null;document.getElementById('memberInfo').textContent='مشتری پیدا نشد؛ ابتدا از بخش عضویت ثبت‌نام کنید.';document.getElementById('memberSummary').textContent='مشتری شناسایی نشده است.';toast('عضوی با این مشخصات ثبت نشده است.');return}member=found;document.getElementById('memberInfo').innerHTML='<span class="pill">مشتری شناسایی شد</span> '+found.name+' — '+found.code;let sales=JSON.parse(localStorage.getItem('weclub_demo_sales')||'[]').filter(x=>x.member===found.code);document.getElementById('memberSummary').innerHTML=found.name+'<br>سطح: WE MEMBER<br>شماره: '+found.phone+'<br>تعداد خرید آزمایشی: '+sales.length;toast('مشتری با موفقیت شناسایی شد.');}
+function registerMember(){let name=document.getElementById('joinName').value.trim(),phone=document.getElementById('joinPhone').value.trim();if(name.length<2||!/^09\d{9}$/.test(phone)){toast('نام و شماره موبایل ۱۱ رقمی معتبر وارد کنید.');return}let members=getMembers();if(members.some(m=>m.phone===phone)){toast('این شماره قبلاً ثبت‌نام کرده است.');return}let code='WEC-'+Math.random().toString(36).slice(2,8).toUpperCase();let m={code,phone,name,createdAt:new Date().toISOString()};members.push(m);saveMembers(members);showMemberCard(m);document.getElementById('joinName').value='';document.getElementById('joinPhone').value='';toast('عضویت آزمایشی ساخته شد.');}
+function qrUrl(data,size=220){return 'https://api.qrserver.com/v1/create-qr-code/?size='+size+'x'+size+'&data='+encodeURIComponent(data)}
+function showMemberCard(m){document.getElementById('newMemberCard').innerHTML='<div style="text-align:center;border:1px solid var(--line);border-radius:14px;padding:16px"><div style="font-size:12px;letter-spacing:3px;color:var(--accent)">WE CLUB</div><h2 style="margin:8px">'+m.name+'</h2><div class="muted">عضو باشگاه مشتریان</div><img src="'+qrUrl('WECLUB:'+m.code)+'" style="width:190px;height:190px;margin:12px auto;display:block" alt="QR عضویت"><b style="direction:ltr;display:block">'+m.code+'</b><div class="muted">'+m.phone+'</div><button class="btn" style="background:#eee;margin-top:12px" onclick="window.print()">چاپ کارت</button></div>';}
+function showJoinQr(){let url=location.origin+location.pathname+'?page=join';document.getElementById('joinQr').src=qrUrl(url);document.getElementById('joinUrl').textContent=url;}
+let qrScanner=null;async function startScanner(){let box=document.getElementById('reader');if(typeof Html5Qrcode==='undefined'){box.innerHTML='<div class="notice">برای اسکن دوربین، اتصال اینترنت لازم است. می‌توانید کد QR را در کادر وارد کنید.</div>';return}try{if(qrScanner){await qrScanner.stop();qrScanner.clear()}qrScanner=new Html5Qrcode('reader');await qrScanner.start({facingMode:'environment'},{fps:10,qrbox:{width:230,height:230}},decoded=>{document.getElementById('memberInput').value=decoded;qrScanner.stop().then(()=>qrScanner.clear()).catch(()=>{});findMember()},()=>{});}catch(e){box.innerHTML='<div class="notice">دسترسی دوربین ممکن نشد؛ مجوز دوربین مرورگر را فعال کنید یا کد را دستی وارد کنید.</div>';}}
 function completeSale(){if(!member){toast('ابتدا مشتری را شناسایی کنید.');return}if(!Object.keys(cart).length){toast('سبد خرید خالی است.');return}let c=calc();let sales=JSON.parse(localStorage.getItem('weclub_demo_sales')||'[]');sales.unshift({date:new Date().toLocaleString('fa-IR'),member:member.code,items:Object.entries(cart).map(([id,q])=>({name:products.find(p=>p.id==id)?.name,qty:q})),subtotal:c.sub,discount:c.off,total:c.total});localStorage.setItem('weclub_demo_sales',JSON.stringify(sales));toast('خرید فقط در همین مرورگر به‌صورت آزمایشی ثبت شد.');cart={};renderCart()}
 function renderManage(){document.getElementById('manageList').innerHTML='<table class="table"><tr><th>محصول</th><th>قیمت</th><th>تخفیف</th><th>ویرایش</th></tr>'+products.map(p=>`<tr><td>${p.name}<div class="muted">${p.category}</div></td><td>${money(p.price)}</td><td>${p.discount}٪</td><td><button class="btn" style="padding:6px 9px;background:#eee" onclick="editProduct(${p.id})">ویرایش</button></td></tr>`).join('')+'</table>'}
 function saveProduct(){let name=document.getElementById('pName').value.trim(),price=Number(document.getElementById('pPrice').value),discount=Number(document.getElementById('pDiscount').value),id=Number(document.getElementById('editId').value);if(!name||!Number.isFinite(price)||price<=0||!Number.isInteger(discount)||discount<0||discount>100){toast('نام، قیمت و درصد تخفیف را درست وارد کنید.');return}let p={id:id||Date.now(),name,category:document.getElementById('pCategory').value,price,discount};if(id)products=products.map(x=>x.id===id?p:x);else products.push(p);persist();clearForm();renderProducts();toast('محصول در پیش‌نمایش ذخیره شد.')}
 function editProduct(id){let p=products.find(x=>x.id===id);document.getElementById('editId').value=p.id;document.getElementById('pName').value=p.name;document.getElementById('pCategory').value=p.category;document.getElementById('pPrice').value=p.price;document.getElementById('pDiscount').value=p.discount;window.scrollTo({top:0,behavior:'smooth'})}
 function clearForm(){['editId','pName','pPrice'].forEach(id=>document.getElementById(id).value='');document.getElementById('pDiscount').value=0}
-renderProducts();renderCart();
+renderProducts();renderCart();showJoinQr();if(new URLSearchParams(location.search).get('page')==='join')switchTab('join');
 </script></body></html>
