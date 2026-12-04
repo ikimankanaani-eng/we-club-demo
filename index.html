@@ -1,134 +1,127 @@
-<!doctype html>
-
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WE CLUB | عضویت مشتریان</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WE CLUB | باشگاه مشتریان</title>
 <style>
 :root{
---bg:#a94f35;
---bg-dark:#783723;
---card:#fff4e8;
---ink:#39251e;
+--brick:#a94f35;
+--brick-dark:#713521;
+--brick-light:#c87552;
+--cream:#fff4e8;
+--cream-dark:#f2dfcd;
+--text:#39251e;
 --muted:#876b5c;
---accent:#b85b3d;
---cream:#f8e6d3;
---line:#e6c9b3;
 }
-*{box-sizing:border-box}
+*{
+box-sizing:border-box;
+}
 body{
 margin:0;
-background:linear-gradient(145deg,#8e402c,#b85b3d 55%,#9e482f);
-color:var(--cream);
-font-family:Tahoma,Arial,sans-serif;
 min-height:100vh;
+background:linear-gradient(145deg,#783723,#b85b3d,#91432d);
+font-family:Tahoma,Arial,sans-serif;
+color:var(--cream);
 }
 header{
-background:#713521;
-color:#fff4e8;
-padding:25px 18px;
+background:var(--brick-dark);
+padding:27px 15px;
 text-align:center;
 border-bottom:3px solid #d18a67;
 }
 .logo{
-color:#ffe6d1;
-font-size:29px;
+font-size:30px;
 font-weight:bold;
 letter-spacing:4px;
+color:#ffe6d1;
 }
 header small{
 display:block;
-color:#f0cbb3;
 margin-top:8px;
+color:#f0cbb3;
 }
 main{
+width:100%;
 max-width:560px;
-margin:24px auto;
-padding:0 15px 30px;
+margin:25px auto;
+padding:0 15px 35px;
 }
 .card{
-background:var(--card);
-color:var(--ink);
-border:1px solid var(--line);
+background:var(--cream);
+color:var(--text);
 border-radius:20px;
 padding:21px;
-margin-bottom:17px;
+margin-bottom:18px;
 box-shadow:0 8px 25px #3a160d30;
+border:1px solid #e6c9b3;
 }
 h2{
 font-size:18px;
 margin:0 0 14px;
-color:#783723;
+color:var(--brick-dark);
 }
 .muted{
-color:var(--muted);
 font-size:12px;
 line-height:2;
+color:var(--muted);
 }
 .field{
 display:flex;
 flex-direction:column;
-gap:7px;
-margin:13px 0;
+gap:8px;
+margin:14px 0;
 }
 .field label{
-font-size:12px;
+font-size:13px;
 color:#795c4c;
 }
 input{
 width:100%;
+height:49px;
+padding:12px;
 border:1px solid #dfc2ad;
-background:#fffaf5;
-color:#39251e;
 border-radius:11px;
-padding:14px;
-font:inherit;
+background:#fffaf5;
+color:var(--text);
+font-family:inherit;
+font-size:15px;
 outline:none;
 }
 input:focus{
-border-color:#b85b3d;
-box-shadow:0 0 0 2px #b85b3d20;
+border-color:var(--brick);
+box-shadow:0 0 0 3px #a94f3520;
 }
 button{
 display:block;
-visibility:visible;
-opacity:1;
+width:100%;
+min-height:50px;
+padding:13px 15px;
+margin-top:12px;
 border:0;
 border-radius:12px;
-padding:15px 18px;
 font-family:Tahoma,Arial,sans-serif;
 font-size:15px;
 font-weight:bold;
 cursor:pointer;
-position:relative;
-z-index:5;
-}
-
-.primary{
-display:block;
-width:100%;
-background:#a94f35 !important;
-color:#fff8ef !important;
-}
-
-.full{
-display:block;
-width:100%;
-margin-top:12px;
-min-height:48px;
+-webkit-appearance:none;
+appearance:none;
+touch-action:manipulation;
 }
 .primary{
-background:#a94f35;
-color:#fff8ef;
-font-weight:bold;
+background:var(--brick);
+color:white;
 }
-.primary:active{background:#783723}
-.full{
-width:100%;
-margin-top:8px;
+.primary:active{
+background:var(--brick-dark);
 }
-.hidden{display:none!important}
+.secondary{
+background:#ead5c3;
+color:#603b2c;
+}
+.hidden{
+display:none!important;
+}
 .membercard{
 background:linear-gradient(145deg,#713521,#a94f35);
 color:#fff4e8;
@@ -138,18 +131,17 @@ padding:23px 17px;
 text-align:center;
 box-shadow:0 7px 20px #57281930;
 }
-.membercard .brand{
-color:#ffe1c9;
-letter-spacing:4px;
-font-size:20px;
+.brand{
+font-size:22px;
 font-weight:bold;
+letter-spacing:4px;
+color:#ffe1c9;
 }
-.membercard .name{
+.name{
 font-size:22px;
 margin:15px 0 8px;
-color:#fff4e8;
 }
-.membercard .code{
+.code{
 direction:ltr;
 font-weight:bold;
 letter-spacing:2px;
@@ -157,10 +149,37 @@ font-size:17px;
 margin:12px;
 color:#ffe2cb;
 }
-.membercard .phone{
+.phone{
 direction:ltr;
 font-size:14px;
 color:#f4d6c1;
+}
+.qr-area{
+width:220px;
+max-width:100%;
+margin:18px auto;
+padding:14px;
+background:#fffaf5;
+border-radius:14px;
+}
+#memberQR{
+width:190px;
+height:190px;
+max-width:100%;
+margin:auto;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+#memberQR img,
+#memberQR canvas{
+max-width:100%;
+height:auto;
+}
+.qr-caption{
+color:#684433;
+font-size:11px;
+margin-top:8px;
 }
 .member-info{
 background:#fff0e2;
@@ -170,31 +189,6 @@ border-radius:12px;
 margin-top:16px;
 line-height:2.2;
 font-size:13px;
-}
-.qr-area{
-background:#fffaf5;
-border-radius:14px;
-padding:15px;
-margin:18px auto 10px;
-width:fit-content;
-min-width:190px;
-}
-#memberQR{
-width:190px;
-height:190px;
-display:flex;
-align-items:center;
-justify-content:center;
-}
-#memberQR img,
-#memberQR canvas{
-max-width:190px;
-max-height:190px;
-}
-.qr-caption{
-color:#684433;
-font-size:11px;
-margin-top:8px;
 }
 .ref-box{
 background:#fff0e2;
@@ -211,29 +205,39 @@ bottom:20px;
 left:50%;
 transform:translateX(-50%);
 background:#542819;
-color:#fff;
-padding:12px 18px;
+color:white;
+padding:13px 19px;
 border-radius:12px;
 display:none;
-z-index:10;
+z-index:100;
+width:max-content;
+max-width:90%;
+font-size:13px;
 box-shadow:0 5px 15px #0003;
 }
 @media print{
-body{background:white;color:black}
-header{display:none}
-body *{visibility:hidden}
-#result,#result *{visibility:visible}
+body{
+background:white;
+color:black;
+}
+header{
+display:none;
+}
+body *{
+visibility:hidden;
+}
+#result,#result *{
+visibility:visible;
+}
 #result{
 position:absolute;
 top:0;
 left:0;
 width:100%;
 }
-#result .card{
-box-shadow:none;
-border:0;
+#result button{
+display:none;
 }
-#result button{display:none}
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -250,12 +254,16 @@ border:0;
 برای مشاهده کارت و وضعیت عضویت، شماره موبایلی را که هنگام ثبت‌نام وارد کرده‌اید بنویسید.
 </p>
 <div class="field">
-<label>شماره موبایل</label>
-<input id="lookupPhone" inputmode="tel" maxlength="11" placeholder="09xxxxxxxxx">
+<label for="lookupPhone">شماره موبایل</label>
+<input
+id="lookupPhone"
+type="tel"
+inputmode="numeric"
+maxlength="11"
+placeholder="09xxxxxxxxx">
 </div>
 
 نمایش کارت من
-
 </section>
 <section class="card" id="join">
 <h2>عضویت در WE CLUB</h2>
@@ -263,20 +271,30 @@ border:0;
 با عضویت در باشگاه مشتریان وی، خریدها و پیشرفت سطح عضویت خود را دنبال کنید.
 </p>
 <div class="field">
-<label>نام و نام خانوادگی</label>
-<input id="name" placeholder="نام شما">
+<label for="name">نام و نام خانوادگی</label>
+<input
+id="name"
+type="text"
+placeholder="نام شما">
 </div>
 <div class="field">
-<label>شماره موبایل</label>
-<input id="phone" inputmode="tel" maxlength="11" placeholder="09xxxxxxxxx">
+<label for="phone">شماره موبایل</label>
+<input
+id="phone"
+type="tel"
+inputmode="numeric"
+maxlength="11"
+placeholder="09xxxxxxxxx">
 </div>
 <div class="field">
-<label>کد معرفی دوست (اختیاری)</label>
-<input id="ref" placeholder="کد معرفی">
+<label for="ref">کد معرفی دوست (اختیاری)</label>
+<input
+id="ref"
+type="text"
+placeholder="کد معرفی">
 </div>
 
 ثبت‌نام و ساخت کارت
-
 <p class="muted">
 این نسخه آزمایشی است؛ تأیید پیامکی و ذخیره‌سازی مرکزی هنوز فعال نیست.
 </p>
@@ -284,25 +302,35 @@ border:0;
 <section class="card hidden" id="result">
 <h2>کارت عضویت شما</h2>
 <div id="card"></div>
-<button class="full" style="background:#ead5c3;color:#603b2b" onclick="window.print()">
+
 چاپ کارت
-</button>
 </section>
 </main>
 <div class="toast" id="toast"></div>
 <script>
-const read=k=>JSON.parse(localStorage.getItem(k)||'[]');
-const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const read=k=>{
+try{
+return JSON.parse(localStorage.getItem(k)||'[]');
+}catch(e){
+return [];
+}
+};
+const save=(k,v)=>{
+localStorage.setItem(k,JSON.stringify(v));
+};
 const money=n=>
 new Intl.NumberFormat('fa-IR').format(n||0)+' تومان';
 function toast(t){
 let e=document.getElementById('toast');
 e.textContent=t;
 e.style.display='block';
-setTimeout(()=>e.style.display='none',2500);
+setTimeout(()=>{
+e.style.display='none';
+},2500);
 }
 function sales(m){
-return read('weclub_demo_sales').filter(x=>x.member===m.code).length;
+return read('weclub_demo_sales')
+.filter(x=>x.member===m.code).length;
 }
 function wallet(m){
 return read('weclub_wallet_ledger')
@@ -312,7 +340,8 @@ return read('weclub_wallet_ledger')
 function tier(n){
 return n>=100?'دوست خاص وی':
 n>=50?'دوست وی':
-n>=30?'مشتری اختصاصی وی':'عضو عادی';
+n>=30?'مشتری اختصاصی وی':
+'عضو عادی';
 }
 function escapeHtml(s){
 return String(s).replace(/[&<>"']/g,c=>({
@@ -361,7 +390,8 @@ colorLight:'#fffaf5',
 correctLevel:QRCode.CorrectLevel.H
 });
 }else{
-qrBox.innerHTML='<span style="color:#713521;font-size:12px">QR بارگذاری نشد؛ کد عضویت را دستی وارد کنید.</span>';
+qrBox.innerHTML=
+'<span style="color:#713521;font-size:12px">QR بارگذاری نشد؛ کد عضویت را دستی وارد کنید.</span>';
 }
 document.getElementById('result').scrollIntoView({
 behavior:'smooth',
@@ -370,6 +400,10 @@ block:'start'
 }
 function lookupMember(){
 let p=document.getElementById('lookupPhone').value.trim();
+if(!/^09\d{9}$/.test(p)){
+toast('شماره موبایل را درست وارد کنید.');
+return;
+}
 let m=read('weclub_members').find(x=>x.phone===p);
 if(!m){
 toast('عضوی با این شماره پیدا نشد.');
