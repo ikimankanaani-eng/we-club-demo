@@ -6,489 +6,286 @@
 <title>WE CLUB | باشگاه مشتریان</title>
 <style>
 :root{
---brick:#a94f35;
---brick-dark:#713521;
---brick-light:#c87552;
---cream:#fff4e8;
---cream-dark:#f2dfcd;
---text:#39251e;
---muted:#876b5c;
+  --brick:#a94f35;
+  --brick-dark:#713521;
+  --cream:#fff4e8;
+  --text:#39251e;
+  --muted:#876b5c;
 }
-*{
-box-sizing:border-box;
-}
+*{box-sizing:border-box}
 body{
-margin:0;
-min-height:100vh;
-background:linear-gradient(145deg,#783723,#b85b3d,#91432d);
-font-family:Tahoma,Arial,sans-serif;
-color:var(--cream);
+  margin:0;min-height:100vh;
+  background:linear-gradient(145deg,#783723,#b85b3d,#91432d);
+  color:var(--cream);font-family:Tahoma,Arial,sans-serif;
 }
 header{
-background:var(--brick-dark);
-padding:27px 15px;
-text-align:center;
-border-bottom:3px solid #d18a67;
+  background:var(--brick-dark);padding:27px 15px;text-align:center;
+  border-bottom:3px solid #d18a67;
 }
-.logo{
-font-size:30px;
-font-weight:bold;
-letter-spacing:4px;
-color:#ffe6d1;
-}
-header small{
-display:block;
-margin-top:8px;
-color:#f0cbb3;
-}
-main{
-width:100%;
-max-width:560px;
-margin:25px auto;
-padding:0 15px 35px;
-}
+.logo{font-size:30px;font-weight:bold;letter-spacing:4px;color:#ffe6d1}
+header small{display:block;margin-top:8px;color:#f0cbb3}
+main{width:100%;max-width:560px;margin:25px auto;padding:0 15px 35px}
 .card{
-background:var(--cream);
-color:var(--text);
-border-radius:20px;
-padding:21px;
-margin-bottom:18px;
-box-shadow:0 8px 25px #3a160d30;
-border:1px solid #e6c9b3;
+  background:var(--cream);color:var(--text);border-radius:20px;
+  padding:21px;margin-bottom:18px;box-shadow:0 8px 25px #3a160d30;
+  border:1px solid #e6c9b3;
 }
-h2{
-font-size:18px;
-margin:0 0 14px;
-color:var(--brick-dark);
-}
-.muted{
-font-size:12px;
-line-height:2;
-color:var(--muted);
-}
-.field{
-display:flex;
-flex-direction:column;
-gap:8px;
-margin:14px 0;
-}
-.field label{
-font-size:13px;
-color:#795c4c;
-}
+h2{font-size:18px;margin:0 0 14px;color:var(--brick-dark)}
+.muted{font-size:12px;line-height:2;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.field label{font-size:13px;color:#795c4c}
 input{
-width:100%;
-height:49px;
-padding:12px;
-border:1px solid #dfc2ad;
-border-radius:11px;
-background:#fffaf5;
-color:var(--text);
-font-family:inherit;
-font-size:15px;
-outline:none;
+  display:block;width:100%;height:49px;padding:12px;
+  border:1px solid #dfc2ad;border-radius:11px;background:#fffaf5;
+  color:var(--text);font-family:inherit;font-size:15px;outline:none;
 }
-input:focus{
-border-color:var(--brick);
-box-shadow:0 0 0 3px #a94f3520;
-}
+input:focus{border-color:var(--brick);box-shadow:0 0 0 3px #a94f3520}
 button{
-display:block;
-width:100%;
-min-height:50px;
-padding:13px 15px;
-margin-top:12px;
-border:0;
-border-radius:12px;
-font-family:Tahoma,Arial,sans-serif;
-font-size:15px;
-font-weight:bold;
-cursor:pointer;
--webkit-appearance:none;
-appearance:none;
-touch-action:manipulation;
+  display:block !important;width:100% !important;min-height:52px !important;
+  padding:13px 15px !important;margin-top:12px !important;
+  border:2px solid var(--brick-dark) !important;border-radius:12px !important;
+  background-color:var(--brick) !important;background-image:none !important;
+  color:#fff !important;font-family:Tahoma,Arial,sans-serif !important;
+  font-size:15px !important;font-weight:bold !important;
+  opacity:1 !important;visibility:visible !important;
+  cursor:pointer; -webkit-appearance:none;appearance:none;touch-action:manipulation;
 }
-.primary{
-background:var(--brick);
-color:white;
-}
-.primary:active{
-background:var(--brick-dark);
-}
-.secondary{
-background:#ead5c3;
-color:#603b2c;
-}
-.hidden{
-display:none!important;
-}
+button:active{background-color:var(--brick-dark) !important}
+.secondary{background:#ead5c3 !important;color:#603b2c !important;border-color:#c49a7d !important}
+.hidden{display:none!important}
 .membercard{
-background:linear-gradient(145deg,#713521,#a94f35);
-color:#fff4e8;
-border:1px solid #d28c6a;
-border-radius:18px;
-padding:23px 17px;
-text-align:center;
-box-shadow:0 7px 20px #57281930;
+  background:linear-gradient(145deg,#713521,#a94f35);color:#fff4e8;
+  border:1px solid #d28c6a;border-radius:18px;padding:23px 17px;
+  text-align:center;box-shadow:0 7px 20px #57281930;
 }
-.brand{
-font-size:22px;
-font-weight:bold;
-letter-spacing:4px;
-color:#ffe1c9;
-}
-.name{
-font-size:22px;
-margin:15px 0 8px;
-}
-.code{
-direction:ltr;
-font-weight:bold;
-letter-spacing:2px;
-font-size:17px;
-margin:12px;
-color:#ffe2cb;
-}
-.phone{
-direction:ltr;
-font-size:14px;
-color:#f4d6c1;
-}
-.qr-area{
-width:220px;
-max-width:100%;
-margin:18px auto;
-padding:14px;
-background:#fffaf5;
-border-radius:14px;
-}
-#memberQR{
-width:190px;
-height:190px;
-max-width:100%;
-margin:auto;
-display:flex;
-align-items:center;
-justify-content:center;
-}
-#memberQR img,
-#memberQR canvas{
-max-width:100%;
-height:auto;
-}
-.qr-caption{
-color:#684433;
-font-size:11px;
-margin-top:8px;
-}
-.member-info{
-background:#fff0e2;
-color:#603b2c;
-padding:13px;
-border-radius:12px;
-margin-top:16px;
-line-height:2.2;
-font-size:13px;
-}
-.ref-box{
-background:#fff0e2;
-color:#683b2b;
-padding:12px;
-border-radius:11px;
-margin-top:13px;
-font-size:13px;
-line-height:2;
+.brand{font-size:22px;font-weight:bold;letter-spacing:4px;color:#ffe1c9}
+.name{font-size:22px;margin:15px 0 8px}
+.code{direction:ltr;font-weight:bold;letter-spacing:2px;font-size:17px;margin:12px;color:#ffe2cb}
+.phone{direction:ltr;font-size:14px;color:#f4d6c1}
+.qr-area{width:220px;max-width:100%;margin:18px auto;padding:14px;background:#fffaf5;border-radius:14px}
+#memberQR{width:190px;height:190px;max-width:100%;margin:auto;display:flex;align-items:center;justify-content:center}
+#memberQR img,#memberQR canvas{max-width:100%;height:auto}
+.qr-caption{color:#684433;font-size:11px;margin-top:8px}
+.member-info,.ref-box{
+  background:#fff0e2;color:#603b2c;padding:13px;border-radius:12px;
+  margin-top:16px;line-height:2.2;font-size:13px;
 }
 .toast{
-position:fixed;
-bottom:20px;
-left:50%;
-transform:translateX(-50%);
-background:#542819;
-color:white;
-padding:13px 19px;
-border-radius:12px;
-display:none;
-z-index:100;
-width:max-content;
-max-width:90%;
-font-size:13px;
-box-shadow:0 5px 15px #0003;
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:#542819;color:white;padding:13px 19px;border-radius:12px;
+  display:none;z-index:100;width:max-content;max-width:90%;font-size:13px;
+  box-shadow:0 5px 15px #0003;
 }
 @media print{
-body{
-background:white;
-color:black;
-}
-header{
-display:none;
-}
-body *{
-visibility:hidden;
-}
-#result,#result *{
-visibility:visible;
-}
-#result{
-position:absolute;
-top:0;
-left:0;
-width:100%;
-}
-#result button{
-display:none;
-}
-  button.primary,
-button.primary.full,
-#lookup button,
-#join button {
-display: block !important;
-width: 100% !important;
-min-height: 54px !important;
-background-color: #a94f35 !important;
-background-image: none !important;
-color: #ffffff !important;
-border: 2px solid #783723 !important;
-border-radius: 13px !important;
-font-family: Tahoma, Arial, sans-serif !important;
-font-size: 16px !important;
-font-weight: bold !important;
-opacity: 1 !important;
-visibility: visible !important;
--webkit-appearance: none !important;
-appearance: none !important;
-}
+  body{background:white;color:black}
+  header{display:none}
+  body *{visibility:hidden}
+  #result,#result *{visibility:visible}
+  #result{position:absolute;top:0;left:0;width:100%}
+  #result button{display:none!important}
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
 <header>
-<div class="logo">WE CLUB</div>
-<small>باشگاه مشتریان WE CAFE</small>
+  <div class="logo">WE CLUB</div>
+  <small>باشگاه مشتریان WE CAFE</small>
 </header>
+
 <main>
-<section class="card" id="lookup">
-<h2>کارت عضویت من</h2>
-<p class="muted">
-برای مشاهده کارت و وضعیت عضویت، شماره موبایلی را که هنگام ثبت‌نام وارد کرده‌اید بنویسید.
-</p>
-<div class="field">
-<label for="lookupPhone">شماره موبایل</label>
-<input
-id="lookupPhone"
-type="tel"
-inputmode="numeric"
-maxlength="11"
-placeholder="09xxxxxxxxx">
-</div>
+  <section class="card" id="lookup">
+    <h2>کارت عضویت من</h2>
+    <p class="muted">برای مشاهده کارت و وضعیت عضویت، شماره موبایلی را که هنگام ثبت‌نام وارد کرده‌اید بنویسید.</p>
+    <div class="field">
+      <label for="lookupPhone">شماره موبایل</label>
+      <input id="lookupPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="09xxxxxxxxx">
+    </div>
+    <button type="button" class="primary" onclick="lookupMember()">نمایش کارت من</button>
+  </section>
 
-نمایش کارت من
-</section>
-<section class="card" id="join">
-<h2>عضویت در WE CLUB</h2>
-<p class="muted">
-با عضویت در باشگاه مشتریان وی، خریدها و پیشرفت سطح عضویت خود را دنبال کنید.
-</p>
-<div class="field">
-<label for="name">نام و نام خانوادگی</label>
-<input
-id="name"
-type="text"
-placeholder="نام شما">
-</div>
-<div class="field">
-<label for="phone">شماره موبایل</label>
-<input
-id="phone"
-type="tel"
-inputmode="numeric"
-maxlength="11"
-placeholder="09xxxxxxxxx">
-</div>
-<div class="field">
-<label for="ref">کد معرفی دوست (اختیاری)</label>
-<input
-id="ref"
-type="text"
-placeholder="کد معرفی">
-</div>
+  <section class="card" id="join">
+    <h2>عضویت در WE CLUB</h2>
+    <p class="muted">با عضویت در باشگاه مشتریان وی، خریدها و پیشرفت سطح عضویت خود را دنبال کنید.</p>
+    <div class="field">
+      <label for="name">نام و نام خانوادگی</label>
+      <input id="name" type="text" placeholder="نام شما">
+    </div>
+    <div class="field">
+      <label for="phone">شماره موبایل</label>
+      <input id="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="09xxxxxxxxx">
+    </div>
+    <div class="field">
+      <label for="ref">کد معرفی دوست (اختیاری)</label>
+      <input id="ref" type="text" placeholder="کد معرفی">
+    </div>
+    <button type="button" class="primary" onclick="register()">ثبت‌نام و ساخت کارت</button>
+    <p class="muted">این نسخه آزمایشی است؛ تأیید پیامکی و ذخیره‌سازی مرکزی هنوز فعال نیست.</p>
+  </section>
 
-ثبت‌نام و ساخت کارت
-<p class="muted">
-این نسخه آزمایشی است؛ تأیید پیامکی و ذخیره‌سازی مرکزی هنوز فعال نیست.
-</p>
-</section>
-<section class="card hidden" id="result">
-<h2>کارت عضویت شما</h2>
-<div id="card"></div>
-
-چاپ کارت
-</section>
+  <section class="card hidden" id="result">
+    <h2>کارت عضویت شما</h2>
+    <div id="card"></div>
+    <button type="button" class="secondary" onclick="window.print()">چاپ کارت</button>
+  </section>
 </main>
-<div class="toast" id="toast"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-const read=k=>{
-try{
-return JSON.parse(localStorage.getItem(k)||'[]');
-}catch(e){
-return [];
-}
+const read = key => {
+  try { return JSON.parse(localStorage.getItem(key) || '[]'); }
+  catch (error) { return []; }
 };
-const save=(k,v)=>{
-localStorage.setItem(k,JSON.stringify(v));
-};
-const money=n=>
-new Intl.NumberFormat('fa-IR').format(n||0)+' تومان';
-function toast(t){
-let e=document.getElementById('toast');
-e.textContent=t;
-e.style.display='block';
-setTimeout(()=>{
-e.style.display='none';
-},2500);
+const save = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+const money = n => new Intl.NumberFormat('fa-IR').format(n || 0) + ' تومان';
+
+function toast(message) {
+  const element = document.getElementById('toast');
+  element.textContent = message;
+  element.style.display = 'block';
+  setTimeout(() => { element.style.display = 'none'; }, 2500);
 }
-function sales(m){
-return read('weclub_demo_sales')
-.filter(x=>x.member===m.code).length;
+function sales(member) {
+  return read('weclub_demo_sales').filter(item => item.member === member.code).length;
 }
-function wallet(m){
-return read('weclub_wallet_ledger')
-.filter(x=>x.member===m.code)
-.reduce((s,x)=>s+x.amount,0);
+function wallet(member) {
+  return read('weclub_wallet_ledger')
+    .filter(item => item.member === member.code)
+    .reduce((sum, item) => sum + Number(item.amount || 0), 0);
 }
-function tier(n){
-return n>=100?'دوست خاص وی':
-n>=50?'دوست وی':
-n>=30?'مشتری اختصاصی وی':
-'عضو عادی';
+function tier(count) {
+  return count >= 100 ? 'دوست خاص وی' :
+         count >= 50 ? 'دوست وی' :
+         count >= 30 ? 'مشتری اختصاصی وی' : 'عضو عادی';
 }
-function escapeHtml(s){
-return String(s).replace(/[&<>"']/g,c=>({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-}[c]));
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  })[char]);
 }
-function show(m){
-let n=sales(m);
-document.getElementById('result').classList.remove('hidden');
-document.getElementById('card').innerHTML=`
-<div class="membercard">
-<div class="brand">WE CLUB</div>
-<div class="name">${escapeHtml(m.name)}</div>
-<div>عضو باشگاه مشتریان WE CAFE</div>
-<div class="code">${escapeHtml(m.code)}</div>
-<div class="phone">${escapeHtml(m.phone)}</div>
-<div class="qr-area">
-<div id="memberQR"></div>
-<div class="qr-caption">QR اختصاصی عضویت شما</div>
-</div>
-<div class="member-info">
-سطح عضویت: ${tier(n)}<br>
-تعداد خرید ثبت‌شده: ${n}<br>
-موجودی کیف پول: ${money(wallet(m))}
-</div>
-</div>
-<div class="ref-box">
-کد معرفی شما:
-<b style="direction:ltr;display:inline-block">
-${escapeHtml(m.referralCode||'—')}
-</b>
-</div>
-`;
-let qrBox=document.getElementById('memberQR');
-if(typeof QRCode!=='undefined'){
-new QRCode(qrBox,{
-text:m.code,
-width:190,
-height:190,
-colorDark:'#39251e',
-colorLight:'#fffaf5',
-correctLevel:QRCode.CorrectLevel.H
-});
-}else{
-qrBox.innerHTML=
-'<span style="color:#713521;font-size:12px">QR بارگذاری نشد؛ کد عضویت را دستی وارد کنید.</span>';
+function show(member) {
+  const count = sales(member);
+  document.getElementById('result').classList.remove('hidden');
+  document.getElementById('card').innerHTML = `
+    <div class="membercard">
+      <div class="brand">WE CLUB</div>
+      <div class="name">${escapeHtml(member.name)}</div>
+      <div>عضو باشگاه مشتریان WE CAFE</div>
+      <div class="code">${escapeHtml(member.code)}</div>
+      <div class="phone">${escapeHtml(member.phone)}</div>
+      <div class="qr-area">
+        <div id="memberQR"></div>
+        <div class="qr-caption">QR اختصاصی عضویت شما</div>
+      </div>
+      <div class="member-info">
+        سطح عضویت: ${tier(count)}<br>
+        تعداد خرید ثبت‌شده: ${count}<br>
+        موجودی کیف پول: ${money(wallet(member))}
+      </div>
+    </div>
+    <div class="ref-box">
+      کد معرفی شما:
+      <b style="direction:ltr;display:inline-block">${escapeHtml(member.referralCode || '—')}</b>
+    </div>`;
+  const qrBox = document.getElementById('memberQR');
+  if (typeof QRCode !== 'undefined') {
+    new QRCode(qrBox, {
+      text: String(member.code),
+      width: 190,
+      height: 190,
+      colorDark: '#39251e',
+      colorLight: '#fffaf5',
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  } else {
+    qrBox.textContent = 'QR بارگذاری نشد؛ کد عضویت را دستی وارد کنید.';
+    qrBox.style.color = '#713521';
+    qrBox.style.fontSize = '12px';
+  }
+  document.getElementById('result').scrollIntoView({behavior:'smooth', block:'start'});
 }
-document.getElementById('result').scrollIntoView({
-behavior:'smooth',
-block:'start'
-});
+function lookupMember() {
+  const phone = document.getElementById('lookupPhone').value.trim();
+  if (!/^09\d{9}$/.test(phone)) {
+    toast('شماره موبایل را درست وارد کنید.');
+    return;
+  }
+  const member = read('weclub_members').find(item => item.phone === phone);
+  if (!member) {
+    toast('عضوی با این شماره پیدا نشد.');
+    return;
+  }
+  show(member);
 }
-function lookupMember(){
-let p=document.getElementById('lookupPhone').value.trim();
-if(!/^09\d{9}$/.test(p)){
-toast('شماره موبایل را درست وارد کنید.');
-return;
+function register() {
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const ref = document.getElementById('ref').value.trim().toUpperCase();
+
+  if (name.length < 2 || !/^09\d{9}$/.test(phone)) {
+    toast('نام و شماره موبایل معتبر وارد کنید.');
+    return;
+  }
+
+  const members = read('weclub_members');
+  if (members.some(item => item.phone === phone)) {
+    toast('این شماره قبلاً ثبت‌نام کرده است.');
+    return;
+  }
+
+  const referrer = ref
+    ? members.find(item => (item.referralCode || '').toUpperCase() === ref)
+    : null;
+
+  if (ref && !referrer) {
+    toast('کد معرفی معتبر نیست.');
+    return;
+  }
+
+  const code = 'WEC-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+  const member = {
+    code,
+    phone,
+    name,
+    createdAt: new Date().toISOString(),
+    tierStartedAt: {},
+    referralCode: 'WE' + Math.random().toString(36).slice(2, 8).toUpperCase(),
+    referredBy: referrer ? referrer.code : null
+  };
+
+  members.push(member);
+  save('weclub_members', members);
+
+  if (referrer) {
+    const referralLedger = read('weclub_referral_ledger');
+    referralLedger.unshift({
+      newMember: code,
+      referrer: referrer.code,
+      date: new Date().toISOString(),
+      reward: 30000
+    });
+    save('weclub_referral_ledger', referralLedger);
+
+    const walletLedger = read('weclub_wallet_ledger');
+    walletLedger.unshift({
+      id: Date.now(),
+      date: new Date().toLocaleString('fa-IR'),
+      member: referrer.code,
+      amount: 30000,
+      type: 'referral',
+      note: 'پاداش معرفی ' + name
+    });
+    save('weclub_wallet_ledger', walletLedger);
+  }
+
+  show(member);
+  toast('عضویت آزمایشی ثبت شد.');
 }
-let m=read('weclub_members').find(x=>x.phone===p);
-if(!m){
-toast('عضوی با این شماره پیدا نشد.');
-return;
-}
-show(m);
-}
-function register(){
-let name=document.getElementById('name').value.trim();
-let phone=document.getElementById('phone').value.trim();
-let ref=document.getElementById('ref').value.trim().toUpperCase();
-if(name.length<2||!/^09\d{9}$/.test(phone)){
-toast('نام و شماره موبایل معتبر وارد کنید.');
-return;
-}
-let members=read('weclub_members');
-if(members.some(x=>x.phone===phone)){
-toast('این شماره قبلاً ثبت‌نام کرده است.');
-return;
-}
-let referrer=ref?
-members.find(x=>(x.referralCode||'').toUpperCase()===ref):
-null;
-if(ref&&!referrer){
-toast('کد معرفی معتبر نیست.');
-return;
-}
-let code='WEC-'+Math.random().toString(36).slice(2,8).toUpperCase();
-let m={
-code,
-phone,
-name,
-createdAt:new Date().toISOString(),
-tierStartedAt:{},
-referralCode:'WE'+Math.random().toString(36).slice(2,8).toUpperCase(),
-referredBy:referrer?referrer.code:null
-};
-members.push(m);
-save('weclub_members',members);
-if(referrer){
-let l=read('weclub_referral_ledger');
-l.unshift({
-newMember:code,
-referrer:referrer.code,
-date:new Date().toISOString(),
-reward:30000
-});
-save('weclub_referral_ledger',l);
-let w=read('weclub_wallet_ledger');
-w.unshift({
-id:Date.now(),
-date:new Date().toLocaleString('fa-IR'),
-member:referrer.code,
-amount:30000,
-type:'referral',
-note:'پاداش معرفی '+name
-});
-save('weclub_wallet_ledger',w);
-}
-show(m);
-toast('عضویت آزمایشی ثبت شد.');
-}
-const r=new URLSearchParams(location.search).get('ref');
-if(r){
-document.getElementById('ref').value=r;
+
+const referralFromUrl = new URLSearchParams(location.search).get('ref');
+if (referralFromUrl) {
+  document.getElementById('ref').value = referralFromUrl;
 }
 </script>
 </body>
