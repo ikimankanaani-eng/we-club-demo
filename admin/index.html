@@ -1,48 +1,362 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WE CLUB | پنل صندوق و مدیریت</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WE CLUB | مدیریت</title>
 <style>
 :root{--bg:#f4f0e9;--card:#fff;--ink:#28231f;--muted:#81786e;--accent:#a84e35;--line:#e9e1d7}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
-header{background:#211e1b;color:#fff;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-weight:bold;letter-spacing:2px}.badge{font-size:11px;color:#e6c6b4;border:1px solid #725446;padding:7px 10px;border-radius:25px}
-main{max-width:1000px;margin:22px auto;padding:0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:15px}
-h2{font-size:17px;margin:0 0 14px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}input,select{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit}
-button{border:0;border-radius:9px;padding:11px 15px;font:inherit;cursor:pointer}.primary{background:var(--accent);color:#fff}.secondary{background:#eee}.muted{font-size:12px;color:var(--muted);line-height:1.8}.full{width:100%;margin-top:8px}.summary{background:#f8f5f0;border-radius:10px;padding:12px;line-height:2;font-size:13px}
-.products{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.product{background:#fff;border:1px solid var(--line);text-align:right}.product b{display:block}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.hidden{display:none!important}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#211e1b;color:#fff;padding:12px 18px;border-radius:12px;display:none}
-@media(max-width:700px){.grid{grid-template-columns:1fr}header{padding:14px}}
-</style></head><body>
-<header><div class="brand">WE CLUB <span style="font-size:11px;color:#c9b8ac;letter-spacing:0">/ STAFF CONSOLE</span></div><span class="badge">نسخه نمایشی داخلی</span></header>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:#211e1b;color:white;padding:18px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:bold;letter-spacing:2px}
+.badge{font-size:11px;color:#e6c6b4;border:1px solid #725446;padding:7px 10px;border-radius:25px}
+main{max-width:900px;margin:20px auto;padding:0 13px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.tab{background:#e8dfd5;color:#51463e;padding:14px 5px;font-size:13px;border-radius:12px}
+.tab.active{background:var(--accent);color:white}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:15px}
+h2{font-size:17px;margin:0 0 15px}
+.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.field label{font-size:12px;color:var(--muted)}
+input{width:100%;border:1px solid var(--line);border-radius:9px;padding:12px;font:inherit}
+button{border:0;border-radius:9px;padding:12px;font:inherit;cursor:pointer}
+.primary{background:var(--accent);color:white}
+.secondary{background:#eee7df;color:#332c27}
+.full{width:100%;margin-top:8px}
+.summary{background:#f8f5f0;border-radius:10px;padding:13px;line-height:2;font-size:13px;margin-top:12px}
+.muted{font-size:12px;color:var(--muted);line-height:1.9}
+.hidden{display:none!important}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.product{background:white;border:1px solid var(--line);text-align:right}
+.product b{display:block;margin-bottom:5px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row button{flex:1}
+.productline{border-bottom:1px solid var(--line);padding:10px 0;font-size:13px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#211e1b;color:white;padding:12px 18px;border-radius:12px;display:none;z-index:10}
+@media(max-width:500px){header{padding:14px}.tab{font-size:11px}.card{padding:14px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="brand">WE CLUB <span style="font-size:11px;color:#c9b8ac;letter-spacing:0">/ STAFF</span></div>
+<span class="badge">پنل مدیریت</span>
+</header>
+
 <main>
-<div class="grid">
-<section class="card"><h2>شناسایی مشتری</h2><div class="field"><label>شماره موبایل یا کد عضویت</label><input id="memberKey" placeholder="09xxxxxxxxx یا WEC-..."></div><button class="primary" onclick="findMember()">شناسایی</button><div id="memberInfo" class="muted" style="margin-top:12px">مشتری انتخاب نشده است.</div><div id="memberSummary" class="summary" style="margin-top:12px">خلاصه مشتری پس از شناسایی نمایش داده می‌شود.</div></section>
-<section class="card"><h2>کیف پول مشتری</h2><div id="balance" class="summary">ابتدا مشتری را شناسایی کنید.</div><div class="field"><label>مبلغ شارژ (تومان)</label><input id="amount" type="number" min="1000" placeholder="مثلاً ۲۰۰۰۰۰"></div><button class="secondary" onclick="topup()">ثبت شارژ پس از دریافت وجه</button></section>
+
+<nav class="tabs">
+<button class="tab active" data-tab="customer" onclick="showTab('customer')">👤 شناسایی مشتری</button>
+<button class="tab" data-tab="cashier" onclick="showTab('cashier')">🛒 صندوق</button>
+<button class="tab" data-tab="productsTab" onclick="showTab('productsTab')">☕ محصولات</button>
+</nav>
+
+<section id="customer" class="tabpage">
+<div class="card">
+<h2>شناسایی مشتری</h2>
+<div class="field">
+<label>شماره موبایل یا کد عضویت</label>
+<input id="memberKey" placeholder="09xxxxxxxxx یا WEC-...">
 </div>
-<section class="card"><h2>ثبت خرید</h2><p class="muted">مشتری را شناسایی کنید، سپس کالاها را به سبد اضافه و خرید را ثبت کنید.</p><div id="products" class="products"></div><div id="cart" class="summary" style="margin-top:12px">سبد خرید خالی است.</div><div class="row"><button class="primary" onclick="sale('cash')">ثبت خرید نقدی/کارت‌خوان</button><button class="secondary" onclick="sale('wallet')">پرداخت از کیف پول</button></div></section>
-<section class="card"><h2>مدیریت محصولات</h2><div class="grid"><div><input type="hidden" id="pid"><div class="field"><label>نام محصول</label><input id="pname"></div><div class="field"><label>قیمت (تومان)</label><input id="pprice" type="number"></div><button class="primary" onclick="saveProduct()">ذخیره محصول</button></div><div><div id="productList" class="muted"></div></div></div></section>
-<p class="muted">هشدار: این نسخه آزمایشی است. اطلاعات در localStorage همین مرورگر ذخیره می‌شود؛ احراز هویت مدیر، OTP واقعی و دیتابیس مرکزی هنوز راه‌اندازی نشده‌اند. تا قبل از راه‌اندازی سرور، از اطلاعات واقعی مشتریان استفاده نکنید.</p>
-</main><div class="toast" id="toast"></div>
+<button class="primary full" onclick="findMember()">شناسایی مشتری</button>
+<div id="memberInfo" class="summary">مشتری انتخاب نشده است.</div>
+<div id="memberSummary" class="summary">خلاصه مشتری پس از شناسایی نمایش داده می‌شود.</div>
+</div>
+
+<div class="card">
+<h2>کیف پول مشتری</h2>
+<div id="balance" class="summary">ابتدا مشتری را شناسایی کنید.</div>
+<div class="field">
+<label>مبلغ شارژ (تومان)</label>
+<input id="amount" type="number" min="1000" placeholder="مثلاً ۲۰۰۰۰۰">
+</div>
+<button class="secondary full" onclick="topup()">ثبت شارژ کیف پول</button>
+<p class="muted">شارژ فقط پس از دریافت وجه از مشتری ثبت شود.</p>
+</div>
+</section>
+
+<section id="cashier" class="tabpage hidden">
+<div class="card">
+<h2>مشتری صندوق</h2>
+<div id="cashierMember" class="summary">هنوز مشتری انتخاب نشده است.</div>
+<button class="secondary full" onclick="showTab('customer')">رفتن به شناسایی مشتری</button>
+</div>
+
+<div class="card">
+<h2>انتخاب محصولات</h2>
+<div id="products" class="products"></div>
+<div id="cart" class="summary">سبد خرید خالی است.</div>
+<div class="row">
+<button class="primary" onclick="sale('cash')">ثبت خرید نقدی / کارت‌خوان</button>
+<button class="secondary" onclick="sale('wallet')">پرداخت از کیف پول</button>
+</div>
+</div>
+</section>
+
+<section id="productsTab" class="tabpage hidden">
+<div class="card">
+<h2>افزودن یا ویرایش محصول</h2>
+<input type="hidden" id="pid">
+<div class="field">
+<label>نام محصول</label>
+<input id="pname" placeholder="نام محصول">
+</div>
+<div class="field">
+<label>قیمت به تومان</label>
+<input id="pprice" type="number" min="1" placeholder="قیمت">
+</div>
+<button class="primary full" onclick="saveProduct()">ذخیره محصول</button>
+<button class="secondary full" onclick="clearProductForm()">پاک کردن فرم</button>
+</div>
+
+<div class="card">
+<h2>فهرست محصولات</h2>
+<div id="productList"></div>
+</div>
+</section>
+
+<p class="muted">
+نسخه آزمایشی: اطلاعات در حافظه محلی همین مرورگر ذخیره می‌شوند. هنوز دیتابیس مرکزی، OTP واقعی و احراز هویت امن مدیر فعال نیستند. از اطلاعات واقعی مشتریان استفاده نکنید.
+</p>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
 <script>
-const defaults=[{id:1,name:'اسپرسو',price:75000},{id:2,name:'آمریکانو',price:85000},{id:3,name:'لاته',price:125000},{id:4,name:'کاپوچینو',price:120000},{id:5,name:'آیس کافی',price:115000},{id:6,name:'لیموناد',price:95000},{id:7,name:'کوکی',price:55000},{id:8,name:'کیک روز',price:95000}];
-const read=k=>JSON.parse(localStorage.getItem(k)||'[]'),save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-let products=JSON.parse(localStorage.getItem('weclub_products')||'null')||defaults,member=null,cart={};
+const defaults=[
+{id:1,name:'اسپرسو',price:75000},
+{id:2,name:'آمریکانو',price:85000},
+{id:3,name:'لاته',price:125000},
+{id:4,name:'کاپوچینو',price:120000},
+{id:5,name:'آیس کافی',price:115000},
+{id:6,name:'لیموناد',price:95000},
+{id:7,name:'کوکی',price:55000},
+{id:8,name:'کیک روز',price:95000}
+];
+
+const read=k=>JSON.parse(localStorage.getItem(k)||'[]');
 const money=n=>new Intl.NumberFormat('fa-IR').format(Math.round(n||0))+' تومان';
-function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2400)}
-function balance(){return member?read('weclub_wallet_ledger').filter(x=>x.member===member.code).reduce((s,x)=>s+x.amount,0):0}
-function sales(){return member?read('weclub_demo_sales').filter(x=>x.member===member.code):[]}
-function tier(n){return n>=100?'دوست خاص وی':n>=50?'دوست وی':n>=30?'مشتری اختصاصی وی':'عضو عادی'}
-function findMember(){let k=document.getElementById('memberKey').value.trim(),m=read('weclub_members').find(x=>x.phone===k||x.code.toUpperCase()===k.toUpperCase());if(!m){member=null;toast('مشتری پیدا نشد.');return}member=m;document.getElementById('memberInfo').innerHTML='<b>'+m.name+'</b> — '+m.phone+'<br>کد عضویت: '+m.code;renderSummary();renderBalance();toast('مشتری شناسایی شد.')}
-function renderSummary(){let n=sales().length;document.getElementById('memberSummary').innerHTML='سطح: <b>'+tier(n)+'</b><br>تعداد خرید: '+n+'<br>کد معرفی: '+(member.referralCode||'—')}
-function renderBalance(){document.getElementById('balance').textContent=member?'موجودی: '+money(balance()):'ابتدا مشتری را شناسایی کنید.'}
-function walletEntry(amount,type,note){let l=read('weclub_wallet_ledger');l.unshift({id:Date.now(),date:new Date().toLocaleString('fa-IR'),member:member.code,amount,type,note});save('weclub_wallet_ledger',l)}
-function topup(){if(!member){toast('ابتدا مشتری را شناسایی کنید.');return}let a=Math.floor(Number(document.getElementById('amount').value));if(!Number.isFinite(a)||a<1000){toast('مبلغ معتبر وارد کنید.');return}walletEntry(a,'topup','شارژ کیف پول');document.getElementById('amount').value='';renderBalance();toast('شارژ آزمایشی ثبت شد.')}
-function renderProducts(){document.getElementById('products').innerHTML=products.map(p=>`<button class="product" onclick="add(${p.id})"><b>${p.name}</b>${money(p.price)}</button>`).join('');document.getElementById('productList').innerHTML=products.map(p=>`${p.name} — ${money(p.price)} <button class="secondary" onclick="edit(${p.id})">ویرایش</button><br>`).join('')}
-function add(id){cart[id]=(cart[id]||0)+1;renderCart()}
-function renderCart(){let entries=Object.entries(cart),total=entries.reduce((s,[id,q])=>s+(products.find(p=>p.id==id)?.price||0)*q,0);document.getElementById('cart').innerHTML=entries.length?entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return p?p.name+' × '+q+' — '+money(p.price*q):''}).join('<br>')+'<hr>مبلغ: <b>'+money(total)+'</b>':'سبد خرید خالی است.'}
-function sale(method){if(!member){toast('ابتدا مشتری را شناسایی کنید.');return}let entries=Object.entries(cart);if(!entries.length){toast('سبد خرید خالی است.');return}let total=entries.reduce((s,[id,q])=>s+(products.find(p=>p.id==id)?.price||0)*q,0);if(method==='wallet'&&balance()<total){toast('موجودی کیف پول کافی نیست.');return}if(method==='wallet')walletEntry(-total,'payment','پرداخت خرید از کیف پول');let all=read('weclub_demo_sales');all.unshift({date:new Date().toLocaleString('fa-IR'),member:member.code,items:entries.map(([id,qty])=>({name:products.find(p=>p.id==id)?.name,qty})),subtotal:total,discount:0,total,paymentMethod:method});save('weclub_demo_sales',all);cart={};renderCart();renderSummary();renderBalance();toast('خرید آزمایشی ثبت شد.')}
-function saveProduct(){let name=document.getElementById('pname').value.trim(),price=Number(document.getElementById('pprice').value),id=Number(document.getElementById('pid').value);if(!name||!Number.isFinite(price)||price<=0){toast('نام و قیمت معتبر وارد کنید.');return}if(id)products=products.map(p=>p.id===id?{...p,name,price}:p);else products.push({id:Date.now(),name,price});localStorage.setItem('weclub_products',JSON.stringify(products));document.getElementById('pid').value='';document.getElementById('pname').value='';document.getElementById('pprice').value='';renderProducts();toast('محصول ذخیره شد.')}
-function edit(id){let p=products.find(x=>x.id===id);document.getElementById('pid').value=p.id;document.getElementById('pname').value=p.name;document.getElementById('pprice').value=p.price}
-renderProducts();renderCart();
-</script></body></html>
+
+let products=JSON.parse(localStorage.getItem('weclub_products')||'null')||defaults;
+let member=null;
+let cart={};
+
+function showTab(id){
+document.querySelectorAll('.tabpage').forEach(x=>x.classList.add('hidden'));
+document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.remove('hidden');
+document.querySelector('[data-tab="'+id+'"]').classList.add('active');
+}
+
+function toast(t){
+let e=document.getElementById('toast');
+e.textContent=t;
+e.style.display='block';
+setTimeout(()=>e.style.display='none',2400);
+}
+
+function balance(){
+return member?read('weclub_wallet_ledger')
+.filter(x=>x.member===member.code)
+.reduce((s,x)=>s+x.amount,0):0;
+}
+
+function sales(){
+return member?read('weclub_demo_sales')
+.filter(x=>x.member===member.code):[];
+}
+
+function tier(n){
+return n>=100?'دوست خاص وی':
+n>=50?'دوست وی':
+n>=30?'مشتری اختصاصی وی':'عضو عادی';
+}
+
+function findMember(){
+let k=document.getElementById('memberKey').value.trim();
+let m=read('weclub_members').find(x=>
+String(x.phone)===k||
+String(x.code||'').toUpperCase()===k.toUpperCase()
+);
+
+if(!m){
+member=null;
+document.getElementById('memberInfo').textContent='مشتری پیدا نشد.';
+document.getElementById('memberSummary').textContent='اطلاعاتی در دسترس نیست.';
+renderBalance();
+updateCashierMember();
+toast('مشتری پیدا نشد.');
+return;
+}
+
+member=m;
+document.getElementById('memberInfo').innerHTML=
+'<b>'+m.name+'</b> — '+m.phone+
+'<br>کد عضویت: '+m.code;
+
+renderSummary();
+renderBalance();
+updateCashierMember();
+toast('مشتری شناسایی شد.');
+}
+
+function renderSummary(){
+if(!member)return;
+let n=sales().length;
+document.getElementById('memberSummary').innerHTML=
+'سطح عضویت: <b>'+tier(n)+'</b>'+
+'<br>تعداد خرید: '+n+
+'<br>کد معرفی: '+(member.referralCode||'—');
+}
+
+function renderBalance(){
+document.getElementById('balance').textContent=
+member?'موجودی: '+money(balance()):
+'ابتدا مشتری را شناسایی کنید.';
+}
+
+function updateCashierMember(){
+document.getElementById('cashierMember').textContent=
+member?'مشتری انتخاب‌شده: '+member.name+' | '+member.phone:
+'هنوز مشتری انتخاب نشده است.';
+}
+
+function walletEntry(amount,type,note){
+let l=read('weclub_wallet_ledger');
+l.unshift({
+id:Date.now(),
+date:new Date().toLocaleString('fa-IR'),
+member:member.code,
+amount,type,note
+});
+localStorage.setItem('weclub_wallet_ledger',JSON.stringify(l));
+}
+
+function topup(){
+if(!member){toast('ابتدا مشتری را شناسایی کنید.');return;}
+let a=Math.floor(Number(document.getElementById('amount').value));
+if(!Number.isFinite(a)||a<1000){toast('مبلغ معتبر وارد کنید.');return;}
+walletEntry(a,'topup','شارژ کیف پول');
+document.getElementById('amount').value='';
+renderBalance();
+toast('شارژ آزمایشی ثبت شد.');
+}
+
+function renderProducts(){
+document.getElementById('products').innerHTML=products.map(p=>
+`<button class="product" onclick="add(${p.id})">
+<b>${p.name}</b>${money(p.price)}
+</button>`).join('');
+
+document.getElementById('productList').innerHTML=products.map(p=>
+`<div class="productline">
+<b>${p.name}</b> — ${money(p.price)}
+<button class="secondary" onclick="edit(${p.id})">ویرایش</button>
+</div>`).join('');
+}
+
+function add(id){
+cart[id]=(cart[id]||0)+1;
+renderCart();
+}
+
+function renderCart(){
+let entries=Object.entries(cart);
+let total=entries.reduce((s,[id,q])=>
+s+(products.find(p=>p.id==id)?.price||0)*q,0);
+
+document.getElementById('cart').innerHTML=entries.length?
+entries.map(([id,q])=>{
+let p=products.find(x=>x.id==id);
+return p?p.name+' × '+q+' — '+money(p.price*q):'';
+}).join('<br>')+
+'<hr>مبلغ نهایی: <b>'+money(total)+'</b>':
+'سبد خرید خالی است.';
+}
+
+function sale(method){
+if(!member){toast('ابتدا مشتری را شناسایی کنید.');return;}
+
+let entries=Object.entries(cart);
+if(!entries.length){toast('سبد خرید خالی است.');return;}
+
+let total=entries.reduce((s,[id,q])=>
+s+(products.find(p=>p.id==id)?.price||0)*q,0);
+
+if(method==='wallet'&&balance()<total){
+toast('موجودی کیف پول کافی نیست.');
+return;
+}
+
+if(method==='wallet'){
+walletEntry(-total,'payment','پرداخت خرید از کیف پول');
+}
+
+let all=read('weclub_demo_sales');
+all.unshift({
+date:new Date().toLocaleString('fa-IR'),
+member:member.code,
+items:entries.map(([id,qty])=>({
+name:products.find(p=>p.id==id)?.name,
+qty
+})),
+subtotal:total,
+discount:0,
+total,
+paymentMethod:method
+});
+
+localStorage.setItem('weclub_demo_sales',JSON.stringify(all));
+
+cart={};
+renderCart();
+renderSummary();
+renderBalance();
+toast('خرید آزمایشی ثبت شد.');
+}
+
+function saveProduct(){
+let name=document.getElementById('pname').value.trim();
+let price=Number(document.getElementById('pprice').value);
+let id=Number(document.getElementById('pid').value);
+
+if(!name||!Number.isFinite(price)||price<=0){
+toast('نام و قیمت معتبر وارد کنید.');
+return;
+}
+
+if(id){
+products=products.map(p=>p.id===id?{...p,name,price}:p);
+}else{
+products.push({id:Date.now(),name,price});
+}
+
+localStorage.setItem('weclub_products',JSON.stringify(products));
+clearProductForm();
+renderProducts();
+toast('محصول ذخیره شد.');
+}
+
+function edit(id){
+let p=products.find(x=>x.id===id);
+if(!p)return;
+document.getElementById('pid').value=p.id;
+document.getElementById('pname').value=p.name;
+document.getElementById('pprice').value=p.price;
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function clearProductForm(){
+document.getElementById('pid').value='';
+document.getElementById('pname').value='';
+document.getElementById('pprice').value='';
+}
+
+renderProducts();
+renderCart();
+updateCashierMember();
+</script>
+</body>
+</html>
